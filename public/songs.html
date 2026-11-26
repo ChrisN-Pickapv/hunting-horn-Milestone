@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Songs – Hunting Horn Anon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="songs">
+  <header class="site-header">
+    <a class="logo" href="index.html">Hunting Horn Anon</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="songs.html" aria-current="page">Songs</a>
+      <a href="horns.html">Horn types</a>
+      <a href="moves.html">Moves</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="advanced.html">Advanced</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>What songs can do</h1>
+      <p>Songs differ by horn. Below are the kinds of effects you will see most often.</p>
+
+      <div class="controls">
+        <label for="song-search">Search songs</label>
+        <input id="song-search" type="search" placeholder="Try &quot;damage&quot; or &quot;wind&quot;">
+        <div class="chips" id="song-filters" role="group" aria-label="Filter by category">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="offense">Offense</button>
+          <button type="button" class="chip" data-filter="defense">Defense</button>
+          <button type="button" class="chip" data-filter="support">Support</button>
+        </div>
+        <p class="status" id="song-status" aria-live="polite"></p>
+      </div>
+      <ul class="song-list" id="song-list">
+        <li data-category="offense">
+          <h2>Attack up</h2>
+          <p>Raises the damage you and your allies deal for a short time.</p>
+        </li>
+        <li data-category="defense">
+          <h2>Defense up</h2>
+          <p>Makes you and your allies take less damage from monster attacks.</p>
+        </li>
+        <li data-category="support">
+          <h2>Healing</h2>
+          <p>Restores health over time, so the party can recover without stopping to drink potions.</p>
+        </li>
+        <li data-category="support">
+          <h2>Stamina boost</h2>
+          <p>Helps you dodge and attack for longer before running out of stamina.</p>
+        </li>
+        <li data-category="defense">
+          <h2>Ear protection</h2>
+          <p>Blocks the effect of loud monster roars, so you are not stunned while they bellow.</p>
+        </li>
+        <li data-category="defense">
+          <h2>Wind protection</h2>
+          <p>Lessens the push from strong wind blasts, which keeps you attacking instead of flinching.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hunting Horn Anon is a fan project. Monster Hunter is a trademark of Capcom.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced techniques – Hunting Horn Anon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="advanced">
+  <header class="site-header">
+    <a class="logo" href="index.html">Hunting Horn Anon</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="songs.html">Songs</a>
+      <a href="horns.html">Horn types</a>
+      <a href="moves.html">Moves</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="advanced.html" aria-current="page">Advanced</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Advanced techniques</h1>
+      <p>The horn is not mainly a support weapon. It buffs itself to deal damage, and it can support the team as a bonus. Songs and Echo Bubbles are what let you do both.</p>
+      <p>Game updates can change numbers and moves, so treat this as a snapshot of version 4.5.0</p>
+    </section>
+
+    <section>
+      <h2>Best combos</h2>
+      <table class="compare">
+        <thead><tr><th>Combo</th><th>Steps</th><th>When to use it</th></tr></thead>
+        <tbody>
+          <tr><td>Focus Strike</td><td>Focus Strike, Perform, then a perform combo</td><td>The best damage option. It queues notes fast while placing a bubble.</td></tr>
+          <tr><td>Resounding Encore</td><td>Perform, Power Encore, Resounding Melody, Hilt Stab, Echo Bubble, repeat</td><td>The highest sustained damage, on horns that can queue it.</td></tr>
+          <tr><td>Single Encore</td><td>Perform, Power Encore, Echo Bubble, repeat</td><td>The highest burst damage on any horn, but it uses up bubble charges fast.</td></tr>
+          <tr><td>Offset Melody</td><td>Offset Melody</td><td>Interrupt predictable monsters and create openings.</td></tr>
+          <tr><td>Backslam Left Loop</td><td>Backslam, Left Swing, repeat</td><td>Avoid. It deals about 30% less damage than combos with a performance.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Tips</h2>
+      <p><button type="button" class="button secondary" id="tips-toggle">Collapse all tips</button></p>
+      <ul class="song-list" id="tips">
+        <li><h2>Hit the head</h2><p>Aim for the head, queue Echo Waves, play songs as you need them, and keep putting down bubbles.</p></li>
+        <li><h2>Swap horns</h2><p>Switching between two Hunting Horns does not cost you song duration, so carry a second horn with a buff your main one lacks.</p></li>
+        <li><h2>Use Focus Mode for recitals</h2><p>Focus Mode gives you the back, left, and right recitals from a standing position.</p></li>
+        <li><h2>Quick Recital after Hilt Stab</h2><p>This is the fastest way to play one song when you need to move.</p></li>
+        <li><h2>Bait attacks</h2><p>Placing a bubble or performing can bait a monster attack, which you can answer with a Hilt Stab counter.</p></li>
+        <li><h2>Roll with Focus Mode held</h2><p>You roll faster and shorter, which can put you in a good spot to counter.</p></li>
+        <li><h2>Use the counters</h2><p>Offset Melody gives long invincibility, and Hilt Stab can trigger Counterstrike. Offset Melody also works with Adrenaline Rush.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skill levels</h2>
+      <div class="controls">
+        <label for="level-pick">Where are you now?</label>
+        <select id="level-pick"><option value="">Choose a level</option></select>
+        <p class="status" id="level-status" aria-live="polite"></p>
+      </div>
+      <table class="compare" id="level-table">
+        <thead><tr><th>Level</th><th>What they do</th><th>Typical clear time</th></tr></thead>
+        <tbody>
+          <tr><td>Inexperienced</td><td>Learning the moves, often hanging back and healing</td><td>15 minutes or more</td></tr>
+          <tr><td>Intermediate</td><td>Knows the moveset, queues core songs, lets songs run out sometimes</td><td>10 to 15 minutes</td></tr>
+          <tr><td>Advanced</td><td>Hits chosen parts, refreshes songs on the fly, lands counters</td><td>6 to 10 minutes</td></tr>
+          <tr><td>Expert</td><td>Refreshes buffs only when needed, predicts attacks, great positioning</td><td>Under 6 minutes</td></tr>
+          <tr><td>Speedrunner</td><td>Scripts openings and knows each matchup in detail</td><td>4 to 5 minutes for tempered hunts</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hunting Horn Anon is a fan project. Monster Hunter is a trademark of Capcom.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

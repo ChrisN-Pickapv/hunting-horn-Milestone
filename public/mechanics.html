@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mechanics – Hunting Horn Anon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="mechanics">
+  <header class="site-header">
+    <a class="logo" href="index.html">Hunting Horn Anon</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="songs.html">Songs</a>
+      <a href="horns.html">Horn types</a>
+      <a href="moves.html">Moves</a>
+      <a href="mechanics.html" aria-current="page">Mechanics</a>
+      <a href="advanced.html">Advanced</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>How the horn works</h1>
+      <p>Think of songs as a resource: you build them up with attacks, then spend them with performance moves. The screen shows this with a few pieces of interface.</p>
+    </section>
+
+    <section>
+      <h2>The note queue</h2>
+      <p>The staff in the top left holds your last four notes. Each new note goes on the right and pushes the oldest one out. When your notes match a song on your horn, that song is added to your song queue, which holds up to three songs.</p>
+    </section>
+
+    <section>
+      <h2>Try the note queue</h2>
+      <p>This practice board uses made-up example melodies, not any real horn. Press notes and watch songs get stored.</p>
+      <div class="sim">
+        <div class="sim-buttons">
+          <button type="button" class="button" data-note="1">Note 1</button>
+          <button type="button" class="button" data-note="2">Note 2</button>
+          <button type="button" class="button" data-note="3">Note 3</button>
+          <button type="button" class="button secondary" id="sim-perform">Perform</button>
+          <button type="button" class="button secondary" id="sim-reset">Reset</button>
+        </div>
+        <p><strong>Note queue (last 4):</strong></p>
+        <ol class="slots" id="sim-notes" aria-label="Note queue"></ol>
+        <p><strong>Song queue (max 3):</strong></p>
+        <ol class="slots" id="sim-songs" aria-label="Song queue"></ol>
+        <p class="status" id="sim-status" aria-live="polite">Press a note to begin.</p>
+        <details><summary>Example melodies</summary><ul id="sim-melodies"></ul></details>
+      </div>
+    </section>
+
+    <section>
+      <h2>The song list</h2>
+      <p>The top right of the screen shows which button presses make each song. This list is called a melody, and it is different on each horn, so combos change from horn to horn. Some experienced players learn theirs and stop looking at it.</p>
+      <ul class="song-list">
+        <li><h2>Yellow songs</h2><p>A song that has been played once. It gives its buff to you and your party.</p></li>
+        <li><h2>Purple songs</h2><p>An encored song. Playing it twice, or ending with an Encore, makes the effect stronger and last longer, or repeats its one-time effect.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Note storage</h2>
+      <p>Some moves let you press note buttons several times during the animation to queue songs faster. Placing an Echo Bubble lets you store 3 notes, and a Focus Strike lets you store 6.</p>
+    </section>
+
+    <section class="facts">
+      <div class="facts-inner">
+        <h2>Echo Bubbles</h2>
+        <ul>
+          <li>A bubble stays on the ground for 120 seconds.</li>
+          <li>Standing in it gives you and your party buffs, which last 5 seconds after you leave. The buff depends on your horn.</li>
+          <li>Any Hunting Horn user inside gets Flinch Free 3 until they leave.</li>
+          <li>Your swings do extra area damage inside it, about once per button press. Single hits like Left Swing benefit more than multi-hit moves like Superpound.</li>
+          <li>You have 3 charges, and each one takes 30 seconds to come back. A new bubble replaces your oldest.</li>
+          <li>A Focus Strike bubble does not use a charge but still counts toward your limit.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hunting Horn Anon is a fan project. Monster Hunter is a trademark of Capcom.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moves – Hunting Horn Anon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="moves">
+  <header class="site-header">
+    <a class="logo" href="index.html">Hunting Horn Anon</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="songs.html">Songs</a>
+      <a href="horns.html">Horn types</a>
+      <a href="moves.html" aria-current="page">Moves</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="advanced.html">Advanced</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Moves and inputs</h1>
+      <p>Hunting Horn attacks come in two groups. Basic attacks add notes to your queue. Performance attacks play the songs those notes made. The button names below follow Monster Hunter Wilds.</p>
+      <ul class="song-list">
+        <li><h2>Note 1</h2><p>Triangle (PlayStation), Y (Xbox), or left click.</p></li>
+        <li><h2>Note 2</h2><p>Circle (PlayStation), B (Xbox), or right click.</p></li>
+        <li><h2>Note 3</h2><p>Press both note buttons together.</p></li>
+        <li><h2>Perform</h2><p>R2 or RT. This plays the songs you have queued.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Find a move</h2>
+      <div class="controls">
+        <label for="move-search">Search all moves</label>
+        <input id="move-search" type="search" placeholder="Try &quot;counter&quot; or &quot;Note 3&quot;">
+        <label for="move-group">Show</label>
+        <select id="move-group"><option value="all">All move types</option></select>
+        <p class="status" id="move-status" aria-live="polite"></p>
+      </div>
+      <p>Tip: click a column heading to sort that table.</p>
+    </section>
+
+    <section>
+      <h2>Basic moves</h2>
+      <p>Moving the stick forward or leaving it neutral changes which move a note gives you.</p>
+      <table class="compare">
+        <thead><tr><th>Move</th><th>Input</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Left Swing</td><td>Note 1, neutral</td><td>Swings the horn to the left.</td></tr>
+          <tr><td>Right Swing</td><td>Note 2, neutral</td><td>Swings the horn to the right.</td></tr>
+          <tr><td>Backslam</td><td>Note 3, neutral</td><td>Swings the horn from the front to behind you.</td></tr>
+          <tr><td>Forward Smash</td><td>Note 1, forward</td><td>Swings the horn from behind you to the front.</td></tr>
+          <tr><td>Flourish</td><td>Note 2, forward</td><td>Two overhead circles. You can press one extra note during the second swing to add a free note.</td></tr>
+          <tr><td>Superpound</td><td>Note 3, forward</td><td>A sweep and a slam. You can add a free note during the slam.</td></tr>
+          <tr><td>Crush</td><td>Note 3 right after Superpound</td><td>A second slam that only works after Superpound.</td></tr>
+          <tr><td>Hilt Stab</td><td>Any note, backward after an attack or roll</td><td>Hits with the end of the horn. It is a counter with strong damage reduction, and it hits twice if the counter succeeds.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Performance moves</h2>
+      <p>Performing a song can pull the monster toward you, so plan for that before you play.</p>
+      <table class="compare">
+        <thead><tr><th>Move</th><th>Input</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Echo Bubble</td><td>Perform + roll</td><td>Places a large bubble that deals extra area damage and gives buffs while you stand in it.</td></tr>
+          <tr><td>Forward Recital</td><td>Perform, forward</td><td>Kicks the horn forward and plays your songs.</td></tr>
+          <tr><td>Neutral Recital</td><td>Perform, neutral</td><td>Plays your songs from a ready position beside you.</td></tr>
+          <tr><td>Left, Right, Backward Recital</td><td>Perform + direction</td><td>Plays songs while moving you to a new spot. The guide calls the left one useful, and the right and backward ones slow.</td></tr>
+          <tr><td>Quick Recital</td><td>Perform right after a Hilt Stab</td><td>The fastest recital to roll out of, good for getting one song out quickly.</td></tr>
+          <tr><td>Performance Beat</td><td>Perform during a song</td><td>An extra attack between songs. Timing it when the horn flashes white makes it a stronger Power Performance Beat.</td></tr>
+          <tr><td>Encore</td><td>Note 3 during a song</td><td>Ends the performance and repeats the song. Timing it on the white flash makes a Power Encore.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Special moves</h2>
+      <table class="compare">
+        <thead><tr><th>Move</th><th>Input</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Focus Strike</td><td>Focus Mode + sprint</td><td>One of the horn&#39;s strongest damage options. It stores extra notes and places an Echo Bubble for free.</td></tr>
+          <tr><td>Offset Melody</td><td>Perform + Note 3</td><td>A counter with invincibility, best against predictable monsters.</td></tr>
+          <tr><td>Resounding Melody</td><td>Perform + Note 3</td><td>Three hits that fire a piercing shot if one connects. Strong against long monsters.</td></tr>
+          <tr><td>Melody of Life</td><td>Perform + Note 3</td><td>A healing move. The guide says sheathing and using a healing item is faster, so it is not worth it.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hunting Horn Anon is a fan project. Monster Hunter is a trademark of Capcom.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

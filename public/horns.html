@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horn types – Hunting Horn Anon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="horns">
+  <header class="site-header">
+    <a class="logo" href="index.html">Hunting Horn Anon</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="songs.html">Songs</a>
+      <a href="horns.html" aria-current="page">Horn types</a>
+      <a href="moves.html">Moves</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="advanced.html">Advanced</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Attack or support?</h1>
+      <p>Hunting Horns are not officially split into two types, but players usually group them by what they are best at. Every horn has its own damage and its own songs, so check what yours can do in the game.</p>
+
+      <div class="split">
+        <article class="card attack">
+          <h2>Attack horns</h2>
+          <p>Built to deal damage. These horns hit hard or carry strong element or status, and their songs mostly make you hit harder.</p>
+          <ul>
+            <li>Best when you want to fight at the front</li>
+            <li>Keep your own attack buffs running</li>
+            <li>Aim for the monster's head to stagger it</li>
+            <li>Good for solo hunts</li>
+          </ul>
+        </article>
+
+        <article class="card support">
+          <h2>Support horns</h2>
+          <p>Built to help the team. These horns have songs for defense, healing, stamina, and protection, even if their damage is lower.</p>
+          <ul>
+            <li>Best when you hunt with friends</li>
+            <li>Time songs before big monster attacks</li>
+            <li>Keep healing and defense up for everyone</li>
+            <li>Stay near your allies so they get the buffs</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Horn picker</h2>
+      <p>Answer two questions and get a suggestion.</p>
+      <form id="horn-quiz" class="quiz">
+        <fieldset><legend>Who do you usually hunt with?</legend>
+          <label><input type="radio" name="party" value="solo" checked> Mostly solo</label>
+          <label><input type="radio" name="party" value="team"> A team of friends</label>
+        </fieldset>
+        <fieldset><legend>What do you want to do most?</legend>
+          <label><input type="radio" name="goal" value="damage" checked> Deal damage</label>
+          <label><input type="radio" name="goal" value="protect"> Keep everyone alive</label>
+        </fieldset>
+        <button class="button" type="submit">Suggest a horn</button>
+      </form>
+      <div class="result" id="horn-result" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="facts">
+      <div class="facts-inner">
+        <h2>Which one should you pick?</h2>
+        <ul>
+          <li>Hunting alone? Choose an attack horn so you can kill faster.</li>
+          <li>Hunting with a team? A support horn can keep everyone alive.</li>
+          <li>Not sure? Start with an attack horn and add support songs as you learn.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hunting Horn Anon is a fan project. Monster Hunter is a trademark of Capcom.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
