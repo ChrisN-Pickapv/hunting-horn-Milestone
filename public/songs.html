@@ -62,6 +62,26 @@
         </li>
       </ul>
     </section>
+
+    <section id="combo-player">
+      <h2>Song combo player (For the Rathian Horn)</h2>
+      <p>Press notes (the line holds 5). When they match a melody from the in-game song list, the song is stored. Your notes stay on screen, and one note can be part of more than one song. The song queue holds the last 3 songs, and a new one replaces the oldest.</p>
+      <div class="combo">
+        <div class="sim-buttons">
+          <button type="button" class="button note-btn n1" data-combo-note="1">Note 1</button>
+          <button type="button" class="button note-btn n2" data-combo-note="2">Note 2</button>
+          <button type="button" class="button note-btn n3" data-combo-note="3">Note 3</button>
+          <button type="button" class="button secondary" id="combo-play">Play</button>
+          <button type="button" class="button secondary" id="combo-clear">Clear</button>
+        </div>
+        <p><strong>Your notes (max 5):</strong> <small>keys 1, 2, 3 also work</small></p>
+        <ol class="slots combo-slots" id="combo-slots" aria-label="Your notes"></ol>
+        <p><strong>Song queue (last 3):</strong></p>
+        <ol class="slots combo-songs" id="combo-songs" aria-label="Song queue"></ol>
+        <p class="status" id="combo-status" aria-live="polite"></p>
+        <details><summary>Melody list</summary><ul id="combo-list"></ul></details>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

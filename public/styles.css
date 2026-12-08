@@ -167,3 +167,17 @@ body.light .controls input, body.light .controls select { background: #fff8e6; c
 body.light .slots li { border-color: rgba(42,33,24,.4); }
 body.light .slots li.filled { background: #fff8e6; border-color: var(--brass); }
 body.light .quiz fieldset { border-color: var(--brass); }
+
+/* ===== Song combo player ===== */
+.combo { max-width: 40rem; }
+.note-btn.n1 { background: #8a4fd0; color: #fff; }
+.note-btn.n2 { background: #d23a3a; color: #fff; }
+.note-btn.n3 { background: #3aa85a; color: #fff; }
+.slots li.n1 { border-color: #8a4fd0; }
+.slots li.n2 { border-color: #d23a3a; }
+.slots li.n3 { border-color: #3aa85a; }
+.combo-slots li { min-width: 4.5rem; }
+
+.combo-songs li { min-width: 8rem; }
+
+.slots li.used { opacity: .6; border-style: dashed; }

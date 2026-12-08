@@ -290,10 +290,132 @@ function initAdvanced() {
   });
 }
 
+/* ---------- Songs: combo player (notes 1/2/3, song queue of 3) ---------- */
+function initCombo() {
+  // Melodies read from the in-game song list (1 = purple, 2 = red, 3 = green)
+  const melodies = [
+    { name: "Self-Improvement", notes: [1, 1] },
+    { name: "Attack Up (L)", notes: [1, 2, 3, 1] },
+    { name: "Health Recovery (S)", notes: [1, 3, 1] },
+    { name: "Recovery Speed (L)", notes: [3, 3, 2, 1] },
+    { name: "Echo Wave (Blunt)", notes: [1, 3, 2] },
+    { name: "Melody of Life", notes: [2, 3, 1, 3] }
+  ];
+  const MAX_NOTES = 5, MAX_SONGS = 3;
+  const FREQ = { 1: 392, 2: 523.25, 3: 659.25 };
+  let notes = [], songs = [];
+  let ctx = null;
+
+  const noteSlots = $("#combo-slots");
+  const songSlots = $("#combo-songs");
+  const status = $("#combo-status");
+  if (!noteSlots || !songSlots) return;
+
+  $("#combo-list").append(...melodies.map(m => {
+    const li = document.createElement("li");
+    li.textContent = `${m.name}: ${m.notes.join(", ")}`;
+    return li;
+  }));
+
+  // Every melody that ends on the newest note. Notes can be shared between songs.
+  function matchesEnding() {
+    return melodies
+      .filter(m => m.notes.length <= notes.length &&
+        m.notes.every((v, i) => notes[notes.length - m.notes.length + i].n === v))
+      .sort((a, b) => b.notes.length - a.notes.length);
+  }
+
+  function fillSlots(list, items, size, classFor) {
+    list.replaceChildren();
+    for (let i = 0; i < size; i++) {
+      const li = document.createElement("li");
+      if (items[i] !== undefined) {
+        li.textContent = items[i];
+        li.className = "filled " + classFor(i);
+      } else {
+        li.textContent = "-";
+      }
+      list.append(li);
+    }
+  }
+
+  function render() {
+    fillSlots(noteSlots, notes.map(o => `Note ${o.n}`), MAX_NOTES,
+      i => `n${notes[i].n}` + (notes[i].used ? " used" : ""));
+    fillSlots(songSlots, songs, MAX_SONGS, () => "");
+  }
+
+  function tone(n, delay) {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = FREQ[n];
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.35);
+  }
+
+  function add(n) {
+    notes.push({ n, used: false });
+    if (notes.length > MAX_NOTES) notes.shift(); // oldest note is pushed out
+    try { tone(n, 0); } catch (e) { /* audio blocked */ }
+    const found = matchesEnding();
+    if (found.length) {
+      const replaced = [];
+      found.forEach(m => {
+        if (songs.length >= MAX_SONGS) replaced.push(songs.shift());
+        songs.push(m.name);
+        notes.slice(-m.notes.length).forEach(o => { o.used = true; }); // dimmed = part of a song
+      });
+      status.textContent = `${found.map(m => m.name).join(" + ")} stored.` +
+        (replaced.length ? ` Replaced ${replaced.join(", ")}.` : "");
+    } else {
+      status.textContent = `Added Note ${n}.`;
+    }
+    render();
+  }
+
+  function play() {
+    if (songs.length === 0) { status.textContent = "No songs stored. Match a melody first."; return; }
+    // play the stored songs' notes in order, one after another
+    try {
+      let step = 0;
+      songs.forEach(name => {
+        melodies.find(m => m.name === name).notes.forEach(n => tone(n, step++ * 0.35));
+        step++; // short gap between songs
+      });
+    } catch (e) { /* audio blocked */ }
+    status.textContent = `Melody Effect activated! ${songs.join(" + ")}`;
+  }
+
+  $$("[data-combo-note]").forEach(b => b.addEventListener("click", () => add(Number(b.dataset.comboNote))));
+  $("#combo-play").addEventListener("click", play);
+  $("#combo-clear").addEventListener("click", () => {
+    notes = []; songs = [];
+    status.textContent = "Cleared. Press a note to begin.";
+    render();
+  });
+  document.addEventListener("keydown", e => {
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (["1", "2", "3"].includes(e.key)) add(Number(e.key));
+    else if (e.key === "Backspace") {
+      notes.pop();
+      render();
+    }
+  });
+  status.textContent = "Press a note to begin.";
+  render();
+}
+
 /* ---------- Start ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   const page = document.body.dataset.page;
-  const pages = { songs: initSongs, horns: initHorns, moves: initMoves, mechanics: initMechanics, advanced: initAdvanced };
+  const pages = { songs: () => { initSongs(); initCombo(); }, horns: initHorns, moves: initMoves, mechanics: initMechanics, advanced: initAdvanced };
   if (pages[page]) pages[page]();
 });
